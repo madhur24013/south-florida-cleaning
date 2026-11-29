@@ -1,16 +1,35 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>South Florida Cleaning</title>
-  <meta name="description" content="Thoughtful residential and commercial cleaning in South Florida. Contact the team to request an estimate.">
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="https://madhur24013.github.io/south-florida-cleaning/">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4f2eb">
+<title>South Florida Cleaning LLC</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f2eb;color:#18382d;font:15px/1.6 Arial,sans-serif}.loader{text-align:center;padding:28px}.spinner{width:32px;height:32px;margin:0 auto 15px;border:2px solid #d9dfd5;border-top-color:#18382d;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+</style>
 </head>
 <body>
-  <div id="app"><main class="loading-shell"><p>Loading South Florida Cleaning…</p></main></div>
-  <script src="script.js" defer></script>
+<main class="loader" id="loader"><div class="spinner" aria-hidden="true"></div><p>Preparing South Florida Cleaning…</p></main>
+<script>
+(async()=>{
+  const urls=["site-01.b64","site-02.b64"];
+  const responses=await Promise.all(urls.map(url=>fetch(new URL(url,location.href),{cache:"no-store"})));
+  const failed=responses.find(response=>!response.ok);
+  if(failed)throw new Error("Unable to load the website package ("+failed.status+").");
+  const encoded=(await Promise.all(responses.map(response=>response.text()))).map(value=>value.trim()).join("");
+  const raw=atob(encoded);
+  const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
+  if(bytes[0]!==31||bytes[1]!==139)throw new Error("The website package is invalid.");
+  if(!("DecompressionStream" in window))throw new Error("This browser does not support compressed page loading. Use a current version of Chrome, Edge, Firefox or Safari.");
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const html=await new Response(stream).text();
+  document.open();document.write(html);document.close();
+})().catch(error=>{
+  const loader=document.getElementById("loader");
+  if(loader){loader.replaceChildren();const title=document.createElement("p");title.textContent="Website couldn't be loaded.";const detail=document.createElement("p");detail.style.cssText="font-size:13px;color:#66756a";detail.textContent=String(error.message||error);loader.append(title,detail);}
+});
+</script>
 </body>
 </html>
